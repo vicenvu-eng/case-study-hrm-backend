@@ -31,6 +31,9 @@ export class Employee {
   @Column({ type: 'varchar', length: 20 })
   role: 'USER' | 'MANAGER' | 'HR_MANAGER' | 'ADMIN';
 
+  @Column({ name: 'base_salary', type: 'numeric', precision: 10, scale: 2, nullable: true, select: false })
+  baseSalary: string | null;
+
   @ManyToOne(() => Department, { nullable: true, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'department_id' })
   department: Relation<Department> | null;

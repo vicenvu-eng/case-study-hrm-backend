@@ -14,6 +14,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 
+import { RolesGuard } from './auth/roles.guard.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -56,6 +57,10 @@ import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    }
   ],
 })
 export class AppModule {}

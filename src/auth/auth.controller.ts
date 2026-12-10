@@ -6,6 +6,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBody, ApiTags } from '@nestjs/swagger';
 
 import { AuthService } from './auth.service.js';
 import { RefreshTokenDto } from './dto/refresh-token.dto.js';
@@ -20,6 +21,7 @@ interface LoginRequest {
   };
 }
 
+@ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -32,6 +34,7 @@ export class AuthController {
 
   @Public()
   @UseGuards(AuthGuard('local'))
+  @ApiBody({ schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', example: 'user@example.com' }, password: { type: 'string', format: 'password', example: 'example-password' } } } })
   @Post('login')
   login(@Req() request: LoginRequest) {
     return this.authService.login(request.user);

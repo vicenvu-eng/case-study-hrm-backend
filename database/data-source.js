@@ -8,6 +8,8 @@ import { CreateLeaveRequests1730000000003 } from './migrations/1730000000003-Cre
 import { CreatePayrolls1730000000004 } from './migrations/1730000000004-CreatePayrolls.js';
 import { CreateAuditLogs1730000000005 } from './migrations/1730000000005-CreateAuditLogs.js';
 import { CreateRefreshTokens1730000000006 } from './migrations/1730000000006-CreateRefreshTokens.js';
+import { AddAuditTriggers1730000000007 } from './migrations/1730000000007-AddAuditTriggers.js';
+import { EmployeeBaseSalary1730000000008 } from './migrations/1730000000008-EmployeeBaseSalary.js';
 
 export default new DataSource({
   type: 'postgres',
@@ -26,5 +28,7 @@ export default new DataSource({
     CreatePayrolls1730000000004,
     CreateAuditLogs1730000000005,
     CreateRefreshTokens1730000000006,
+    AddAuditTriggers1730000000007,
+    EmployeeBaseSalary1730000000008,
   ],
 });

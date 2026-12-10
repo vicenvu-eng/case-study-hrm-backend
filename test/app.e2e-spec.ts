@@ -4,26 +4,29 @@ import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 
-describe('AppController (e2e)', () => {
+describe('Authentication (e2e)', () => {
   let app: INestApplication<App>;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
-
     app = moduleFixture.createNestApplication();
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterAll(async () => {
+    if (app) await app.close();
   });
 
-  afterEach(async () => {
-    await app.close();
+  it('rejects requests without a token', async () => {
+    await request(app.getHttpServer()).get('/profile').expect(401);
+  });
+
+  it('rejects an invalid token', async () => {
+    await request(app.getHttpServer())
+      .get('/profile')
+      .set('Authorization', 'Bearer invalid-token')
+      .expect(401);
   });
 });
